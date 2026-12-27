@@ -24,7 +24,10 @@ try:
     sync()
     assert js("return previousUser === $('#user').firstElementChild"), "Profile picture unnecessarily replaced"
     js("settings()")
+    assert js("""const credit = $('#dialog .creatorCredit');
+      return credit && credit.getClientRects().length > 0 && credit.innerText.includes(bootInfo.version)
+        && credit.innerText.includes('Created by Starbula')"""), "Missing Settings credit"
     assert js("""return !!document.querySelector('[data-field="softwareRendering"]')""")
-    print("PASS retained frame during resize, resumed drawing, stable profile, software mode control")
+    print("PASS retained frame during resize, resumed drawing, stable profile, Settings credit, software mode control")
 finally:
     shutdown()

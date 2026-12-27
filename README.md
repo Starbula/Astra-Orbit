@@ -1,5 +1,7 @@
 # Astra Orbit
 
+Created by **[Starbula](https://github.com/Starbula)** · [Official repository](https://github.com/Starbula/Astra-Orbit)
+
 **Orbit 1.6.4** · Windows x64 · Python 3.11 · MIT
 
 **A local Windows dashboard for Codex agents.** Watch an assignment unfold as a constellation, open a star to talk to a worker, or read the Team board to see how the team coordinated. Each run keeps its own conversations and activity history.

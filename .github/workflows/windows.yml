@@ -21,3 +21,5 @@ jobs:
       - run: python -B dev_start.py --check
       - run: python -B -m unittest discover -s app/tests
       - run: python -B checks/verify_worker.py
+      - name: Check dashboard rendering and creator credit
+        run: python -B checks/verify_rendering.py

@@ -121,7 +121,9 @@ function settings(reset=false){
  if(s.retention&&(!prefs.retention||s.retention<prefs.retention))confirmAction('Apply retention','Archived sessions older than '+s.retention+' days will be permanently removed. Continue?',apply);
  else await apply();
  };
- const box=modal('Settings',preview?'<p>Preview changes last until you return to live mode.</p>':'',[['Reset defaults',()=>settings(true)],['Cancel',closeDialog],['Apply',save,'primary']]);
+ const credit='<p class="creatorCredit">Astra Orbit '+esc(bootInfo.version)+' · Created by <strong>Starbula</strong></p>';
+ const notice=preview?'<p>Preview changes last until you return to live mode.</p>':'';
+ const box=modal('Settings',credit+notice,[['Reset defaults',()=>settings(true)],['Cancel',closeDialog],['Apply',save,'primary']]);
  const gallery=document.createElement('details');gallery.className='expressionList';
  gallery.innerHTML='<summary>Preview all '+moods.length+' expressions</summary><div></div>';
  gallery.ontoggle=()=>{
