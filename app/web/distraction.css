@@ -1,0 +1,16 @@
+/* Separate simulated feedback from the agent's own status and mood. */
+#distractionNotice{
+  display:flex;align-items:flex-start;gap:10px;flex:none;
+  margin:10px 15px 2px;padding:10px 10px 11px 13px;
+  border:1px solid #bf9afc52;border-radius:13px;
+  background:linear-gradient(115deg,#48325c8a,#28203f8a);color:#ead9ff
+}
+#distractionNotice>svg{flex:none;width:24px;height:24px;color:#ffdc9e}
+#distractionNotice strong{font-size:.97rem;line-height:1.42;font-weight:620}
+#distractionNotice p{font-size:.92rem;line-height:1.38;color:#e2d9ef;margin-top:2px}
+#distractionNotice button{flex:none;width:30px;height:30px;margin:-3px -3px 0 auto;color:#e2d9ef}
+#active .hasDistraction .rowState{flex-wrap:wrap;row-gap:1px}
+#active .hasDistraction .rowState::after{
+  content:"Distracted · Simulated";flex-basis:100%;color:#ffdc9e;
+  font-weight:540;font-size:.8rem;line-height:1.35
+}

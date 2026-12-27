@@ -1,0 +1,124 @@
+/* Keep the log in view, with the full portrait and details in Profile. */
+.profileIcon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font:normal 600 24px/1 "Segoe UI",sans-serif;color:var(--accent)}
+.profileIcon img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;box-shadow:0 0 0 1px #d5bfff80}
+#frame .ac-out:has(>.profileIcon):before{display:none}
+#frame .ac-out>.profileIcon{margin:4px 5px 0 6px}
+.picturePicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #958ebb24}
+.pictureSwatch{width:54px;height:54px;display:grid;place-items:center;background:#beaaff14;border-radius:50%}
+.pictureSwatch .profileIcon:has(img){width:54px;height:54px}
+.picturePicker small{font-size:.86rem;color:#c8c0df}
+#expandChat{position:absolute;right:51px;top:12px;width:36px;height:36px;z-index:2;color:#dcd6f5}
+#expandChat[aria-pressed=true]{color:var(--accent);background:#bd8aff26}
+#frame.wideChat:not(.immersive) main:has(#right:not([hidden])) #sky{visibility:hidden;flex:0}
+#frame.wideChat:not(.immersive) #right{flex:1;min-width:0}
+#frame #right:not(.details) #hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;text-align:left;padding:8px 94px 8px 12px;column-gap:10px;row-gap:1px;min-height:74px}
+#frame #right:not(.details) #hero>canvas{grid-row:1/3;width:59px;height:56px}
+#frame #right:not(.details) #hero h2{font-size:1.22rem;line-height:1.3;align-self:end;max-width:100%}
+#frame #right:not(.details) #hero :is(.mood,.role){display:none}
+#frame #right:not(.details) #hero .state{padding:0;min-height:20px;justify-content:flex-start;align-self:start;font-size:.93rem;color:#d8d0ed}
+#frame #right:not(.details) #hero .state b{height:14px}
+#frame #right.group:not(.details) #hero .groupHeads{grid-row:1/3;min-width:45px}
+#frame #right.group:not(.details) #hero .groupHeads canvas{height:44px!important;width:44px!important}
+#frame #right.group:not(.details) #hero .groupHeads canvas:nth-child(n+4){display:none}
+#frame #right.group:not(.details) #hero p{font-size:.91rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frame #right #tabs{margin:0 16px;height:42px}
+#frame #right #tabs button{font-size:1rem}
+#frame #right.details #hero{padding-bottom:10px}
+#frame #right .ac-chat{padding:0 14px 14px}
+#frame .ac-thread{padding:12px 1px 5px;font-size:var(--reading-size);line-height:1.43}
+#frame .ac-row{gap:10px;align-items:flex-start;justify-content:flex-start;border-radius:10px;padding:9px 10px 10px 3px}
+#frame .ac-row:hover{background:#cdb5ff09}
+#frame .ac-row .ac-avatar{width:43px;height:43px;flex-basis:43px}
+#frame .ac-row .ac-col{flex:1;max-width:100%;align-items:stretch}
+#frame .ac-out:before{content:"";width:32px;height:32px;flex:none;margin:4px 5px 0 6px;border-radius:50%;background:radial-gradient(circle at 70% 35%,#3c3059 50%,transparent 52%),linear-gradient(125deg,#fcddff,#a877e4);box-shadow:0 0 12px #cda4ff20}
+#frame .ac-row .ac-author{font-weight:630;color:var(--tint);font-size:1em;padding:0 0 3px;max-width:calc(100% - 130px)}
+#frame .ac-out .ac-author{color:#e6c9ff;max-width:calc(100% - 228px)}
+#frame .ac-row .ac-bubble{background:none;box-shadow:none;border:none;border-radius:0;padding:0;font-size:1em;color:#f1effb}
+#frame .ac-row .ac-message-tools{inset:0 0 auto auto;height:23px;opacity:1;pointer-events:auto;box-shadow:none;background:none;font-size:.79em;color:#bcb5d3;max-width:80%;padding:0}
+#frame .ac-chat .ac-message-tools .ac-icon{opacity:.6}
+#frame .ac-row:hover .ac-message-tools .ac-icon{opacity:1}
+#frame .ac-thread .workStory{margin-bottom:8px;padding:12px 15px}
+#frame .teamMessage.compact{margin:0 0 7px;border-radius:10px;background:#c293ff0a;border:none;border-left:2px solid color-mix(in srgb,var(--speaker) 52%,transparent)}
+#frame .teamMessage p,#frame .workStory p,#frame .boardTask p{font-size:var(--reading-size);line-height:1.44}
+#frame .ac-editor{padding-top:5px}
+#frame .ac-composer{min-height:50px;padding:6px 8px;gap:9px;border-radius:12px;background:#211d39;border-color:#63577b}
+#frame .ac-composer:focus-within{border-color:var(--accent)}
+#frame .ac-input{font-size:var(--reading-size)}
+.expressionList{border-bottom:1px solid var(--line);padding:4px 0 16px}
+.expressionList summary{cursor:pointer;color:var(--accent);font-weight:600}
+.expressionList>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:8px}
+.expressionList>div>div{text-align:center;font-size:.88rem}
+.expressionList canvas{width:88px;height:76px;display:block;margin:auto}
+#frame .ac-response .ac-bubble{border-left:2px solid color-mix(in srgb,var(--tint) 44%,transparent);padding-left:12px}
+#frame .ac-row .ac-excerpt{display:flex;gap:10px;align-items:flex-start;justify-content:start;text-align:left;border-left:none;padding:8px 10px;max-width:100%;width:100%;margin:2px 0 8px;background:#bb96ff12;border-radius:8px;color:var(--tint)}
+#frame .ac-row .ac-excerpt:hover{background:#bb96ff25}
+#frame .ac-original{display:flex;flex-direction:column;min-width:0;gap:3px}
+#frame .ac-original strong,#frame .ac-original span{font-size:.9em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#frame .ac-original span{color:#c5bdd9;font-size:.96em}
+.onlyTeam[aria-pressed=true]{background:#583582;border-color:var(--accent);color:white}
+.onlyBubbles[aria-pressed=true]{background:#583582;border-color:var(--accent);color:white}
+#frame :is(#body,#feed):has(.onlyBubbles[aria-pressed=true]) .filter :is([data-filter=kind],[data-filter=level],.showReceipts){display:none}
+#frame .events .savedBubble{border:1px solid #74619a88;border-radius:12px;background:#b69ef411;padding:15px;margin:9px 0}
+#frame .savedBubble time{float:right;color:#c7bbdb;font-size:.84rem}
+#frame .savedBubble b{color:var(--accent)}
+.events .teamIntro{margin:5px 0 13px;color:var(--muted);font-size:.9rem}
+#frame :is(#body,#feed):has(.onlyTeam[aria-pressed=true]) .filter :is([data-filter=kind],[data-filter=level],.showReceipts){display:none}
+#frame .ac-composer .ac-clip{width:29px}
+#frame .ac-composer .ac-paste{margin-right:6px;color:#e8caff}
+#frame .ac-composer .ac-mic{flex:none;width:32px;color:#e0c2ff}
+#frame .ac-composer .ac-mic[aria-pressed=true]{background:#813956;color:#fff}
+.ac-mic[aria-pressed=true] path{fill:currentColor}
+.ac-dictating{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:6px 8px 6px 12px;border-radius:11px;border:1px solid #977ace73;background:linear-gradient(105deg,#302044,#191832);color:#f6ebff;font-size:.93rem;line-height:1.35}
+.ac-dictating:before{content:'';background:#ff97c5;box-shadow:0 0 7px #ff84c380;border-radius:50%;width:8px;height:8px;flex:none}
+.ac-dictating .ac-stop{margin-left:auto;border:1px solid #d992b6;background:#652d4b70;color:#ffe3f2;padding:5px 12px;font-weight:600}
+.ac-dictating .ac-stop:hover:enabled{background:#763652}
+.ac-wave{contain:layout paint;display:flex;align-items:center;justify-content:flex-end;gap:2px;min-width:0;flex:1;height:29px;overflow:hidden;background:linear-gradient(#c6b1ff40,#c6b1ff40) center/100% 1px no-repeat}
+.ac-wave>span{flex:1 0 3px;max-width:8px;border-radius:4px}
+/* Keep the current level visible without scrolling the signal history. */
+#frame.still .ac-wave{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#83ffda) left/var(--level) 100% no-repeat,#514568}
+#frame.still .ac-wave>span{display:none}
+@media (prefers-reduced-motion:reduce){
+ .ac-wave{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#83ffda) left/var(--level) 100% no-repeat,#514568}
+ .ac-wave>span{display:none}
+}
+.ac-voice-error{font-size:.9rem;line-height:1.4;color:#ffd0db;padding:7px 4px}
+.toneExamples,.checkVoice{margin:12px 0;border-radius:12px;border:1px solid #bfa7ff47;padding:13px 15px;background:#1c173080}
+.toneExamples summary{cursor:pointer;color:var(--accent);font-weight:600}
+.toneExamples p{margin-top:10px}
+.toneExamples b{display:block;color:#eee6ff}
+.checkVoice{display:flex;gap:15px;align-items:center}
+.checkVoice button{flex:none;white-space:nowrap}
+.checkVoice p{font-size:.92rem}
+.moodMark{display:inline-block;color:var(--accent);width:1.19em;height:1.19em;flex:none}
+.rowState .moodMark{width:17px;height:17px;margin-left:3px;margin-right:-3px}
+#hero .state .moodMark{color:var(--tint);margin-right:-3px}
+#frame .ac-extras{max-height:126px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#frame .ac-extras:empty,.ac-typing:empty{display:none}
+#frame .ac-extras .ac-draft-reply{width:100%}
+.ac-typing{font-size:.92rem;color:#e1cfff;padding:6px 9px}
+.ac-typing:before{content:"•••";color:var(--accent);letter-spacing:3px;margin-right:7px}
+.shotTile{margin-top:6px;position:relative;width:min(100%,395px)}
+.shotTile.unsent{width:130px;margin:0;flex:none}
+#frame .shotImage{display:flex;width:100%;height:auto;max-height:270px;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#05051966}
+#frame .unsent .shotImage{height:91px}
+#frame .shotImage.missing{height:45px;font-size:14px;cursor:default}
+.shotTile img{width:100%;height:100%;object-fit:contain}
+#frame .shotTile button+button{display:grid;place-items:center;position:absolute;top:2px;right:2px;width:26px;height:26px;line-height:1;background:#100c27ee;border:1px solid #b49fd1;border-radius:50%;font-size:20px}
+.shotViewer{padding:0;border:1px solid #8572a9;border-radius:15px;width:94vw;height:92vh;color:#fff;background:#0b081c}
+.shotViewer::backdrop{background:#030114da}
+.shotViewer header{display:flex;align-items:center;gap:12px;padding:8px 16px;height:51px;background:#1c1431}
+.shotViewer button{padding:6px 14px;color:#ecddff;background:#42345e}
+.shotViewer button:first-child{margin-left:auto}
+.shotViewer>div{overflow:auto;height:calc(100% - 51px);display:flex}
+.shotViewer img{display:block;margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.shotViewer .actual img{max-width:none;max-height:none;flex:none;cursor:zoom-out}
+@container chat (width < 515px){
+ #frame .ac-row .ac-message-tools{position:static;align-self:flex-start;margin-top:4px}
+ #frame .ac-row .ac-author{max-width:100%}
+}
+
+
+#bar .versionLabel{font-size:.74rem;font-weight:500;color:var(--accent);letter-spacing:.02em}
+#frame.narrow #bar .versionLabel{display:none}
+
+#frame:not(.still) .ac-typing:before{animation:writing 1.35s ease-in-out alternate infinite}

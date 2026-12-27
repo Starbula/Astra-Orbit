@@ -1,0 +1,4 @@
+-r requirements.txt
+PyInstaller==6.14.1
+# Convert the PNG application icon to a Windows icon during packaging.
+Pillow==12.3.0

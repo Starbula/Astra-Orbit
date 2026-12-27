@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self' qrc:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Astra Agent Command Centre</title>
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="cosmos.css"><link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="panels.css"><link rel="stylesheet" href="thoughts.css"><link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="conversation.css"><link rel="stylesheet" href="rapport.css">
+<link rel="stylesheet" href="cursors.css">
+<link rel="stylesheet" href="break-status.css"><script defer src="break-status.js"></script>
+<script defer src="conversations.js"></script>
+<script defer src="screenshots.js"></script><script defer src="board.js"></script>
+<script defer src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script defer src="creatures.js"></script><script defer src="phenomena.js"></script><script defer src="spacefauna.js"></script><script defer src="flybys.js"></script><script defer src="exploration.js"></script><script defer src="visits.js"></script><script defer src="departures.js"></script><script defer src="cosmos.js"></script><script defer src="waveform.js"></script><script defer src="chat.js"></script>
+<script defer src="core.js"></script><script defer src="rapport.js"></script><script defer src="thoughts.js"></script><script defer src="dialogs.js"></script><link rel="stylesheet" href="gestures.css"><script defer src="magic.js"></script><script defer src="reactions.js"></script><script defer src="play.js"></script><script defer src="toys.js"></script><script defer src="nature.js"></script><script defer src="gestures.js"></script><link rel="stylesheet" href="distraction.css"><script defer src="distraction.js"></script><script defer src="feedback.js"></script><script defer src="refresh.js"></script>
+<script defer src="app.js"></script>
+</head><body>
+<div id="frame">
+<header id="bar">
+  <strong><svg width="46" height="29" viewBox="0 0 46 29"><ellipse cx="23" cy="15" rx="22" ry="7.6" transform="rotate(-22 23 15)" stroke="#eadaff" stroke-width="1.3" fill="none"/><path d="M23 0 Q24 12 35 14 Q24 15 23 28 Q21 16 11 14 Q21 12 23 0Z" stroke="#0c0621" stroke-width="1" fill="#deb8ff"/></svg>Astra Agent Command Centre <small class="versionLabel">Orbit</small></strong>
+  <button id="workspace" title="Switch project or session"><span></span><i data-i="down"></i></button>
+  <nav><button id="connection"></button><b></b><button data-do="settings" title="Settings"><i data-i="settings"></i></button><b></b>
+   <button data-ctl="min" title="Minimise"><i data-i="minus"></i></button><button data-ctl="max" title="Maximise or restore"><i data-i="square"></i></button><button data-ctl="close" title="Close"><i data-i="x"></i></button></nav>
+</header>
+<main>
+ <aside id="messages">
+  <div class="sideHeading"><h2>Messages</h2><button data-do="compose" title="New conversation"><i data-i="plus"></i></button></div>
+  <label class="searchBox"><i data-i="search"></i><input placeholder="Search agents" id="find" type="search" aria-label="Search agents"></label>
+  <button id="boardToggle" title="Shared team messages (Ctrl+Shift+M)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 3h12q2 0 2 2v7q0 2-2 2H9l-5 4v-4q-2 0-2-2V5q0-2 2-2Z"/><path d="M21 8v9q0 1-1 1v4l-5-4h-4M6 7h8M6 10h5"/></svg>Team board<small></small></button>
+  <button id="swarm"><i data-i="people"></i>Entire swarm<span></span></button>
+  <div class="listArea"><h4>ACTIVE AGENTS</h4><div id="active"></div>
+  <button id="history"><i data-i="history"></i>History<small></small><i data-i="down"></i></button>
+  <div id="boardHistory" hidden></div><div id="past" hidden></div></div>
+  <footer><button id="user" data-do="settings"></button><button data-do="settings" title="Your preferences"><i data-i="settings"></i></button></footer>
+ </aside>
+ <section id="sky">
+  <canvas id="universe" aria-label="Agent universe"></canvas>
+  <section id="board" aria-label="Shared team messages" hidden></section>
+  <div id="thought" hidden><b></b><span></span><i></i><i></i></div>
+  <div id="caption"><h2>Universe</h2><button id="count" title="Team overview and camera controls"></button></div>
+  <button id="report" hidden aria-label="View the latest agent activity"></button>
+  <div id="empty" hidden><div class="moon"></div><div id="resting"></div><small id="lastTime"></small><h2>A quiet universe</h2><p>No agents are connected to this session.</p>
+  <div><button id="recent" class="primary" hidden>View activity</button><button class="secondary" data-do="join">Connect an agent</button></div></div>
+  <div id="feed" hidden></div>
+  <button id="activityToggle" title="Toggle activity"><i data-i="bars"></i> Activity <i data-i="up"></i></button>
+  <div id="camera"><button data-camera="out" title="Zoom out"><i data-i="minus"></i></button><b></b><button data-camera="in" title="Zoom in"><i data-i="plus"></i></button><b></b><button data-camera="center" title="Centre camera · Right-click for options"><i data-i="target"></i></button><b></b><button data-ctl="full" title="Fullscreen (F11)"><i data-i="full"></i></button></div>
+ </section>
+ <aside id="right" hidden>
+  <button id="expandChat" aria-label="Expand conversation" title="Expand conversation" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10V4h6M14 20h6v-6M4 4l16 16"/></svg></button>
+  <button id="closePanel" title="Close panel"><i data-i="x"></i></button>
+  <section id="hero"></section>
+  <div id="tabs"><button data-tab="chat">Chat</button><button data-tab="profile">Profile</button><button data-tab="activity">Activity</button><button id="chatSearch" title="Search conversation"><i data-i="search"></i></button></div>
+  <section id="body"></section>
+ </aside>
+</main>
+<div id="popup" hidden></div><div id="shade" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section></div>
+<div id="toast" role="status" hidden></div></div>
+</body></html>

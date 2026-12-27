@@ -1,0 +1,23 @@
+name: Windows source checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - run: python -m pip install -r requirements.txt
+      - run: python -B dev_start.py --check
+      - run: python -B -m unittest discover -s app/tests
+      - run: python -B checks/verify_worker.py

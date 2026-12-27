@@ -1,0 +1,17 @@
+/* Hotspots are in the artwork's native 32px coordinate system.
+   Keep system cursors for editing, resizing, zooming and active drags. */
+@media (forced-colors:none) {
+  :root {
+    --astra-arrow:url("assets/cursor-arrow.svg") 3 2, default;
+    --astra-point:url("assets/cursor-point.svg") 10 3, pointer;
+    --astra-grab:url("assets/cursor-grab.svg") 15 16, grab;
+  }
+  body {cursor:var(--astra-arrow)}
+  input, textarea, [contenteditable=true], .ac-bubble, .detail dd, .events p, pre, .prompt, #thought.held {cursor:text}
+  input[type=range] {cursor:auto}
+  button:enabled, summary, a[href], select:enabled, input:is([type=checkbox],[type=radio]):enabled,
+  [role=button], .ac-person, #thought, #boardRun:enabled {cursor:var(--astra-point)}
+  /* The canvas sets inline cursor values as the pointer crosses a star. */
+  #universe:not([style*="cursor:"]), #universe[style*="cursor: grab;"] {cursor:var(--astra-grab) !important}
+  #universe[style*="cursor: pointer"] {cursor:var(--astra-point) !important}
+}

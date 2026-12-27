@@ -1,0 +1,76 @@
+"""Exercise the actual Qt dashboard against a disposable store. No live registrations."""
+from verify_support import d, delay, js, shutdown, start, end, join, post, root, storage, sync
+
+
+def folders(n):
+    assert js("return !$('#board').hidden && !$('#boardFolders').hidden && $('#boardList').hidden && $('#postTeam').hidden")
+    assert js("return $$('.boardFolder').length")==n
+    assert js("return $('#boardToggle small').textContent==='' && !$('#boardList [data-message]')")
+def live(n):
+    assert js("return $('#boardState').textContent==='Live'&&!$('#boardList').hidden&&!$('#postTeam').hidden&&$('#boardFolders').hidden")
+    assert js("return $$('#boardList [data-message]').length")==n
+    assert js("return $('#boardToggle small').textContent")==str(n or '')
+view = start()
+try:
+    js("openBoard()");folders(0)
+    join('A completed assignment');sync();live(0)
+    post(42);d('send',sender='@user',targets=['primary'],text='Private message')
+    sync();live(42)
+    end();sync();folders(1)
+    view.close();delay(220);view = start()
+    js("$('#boardToggle').click()");folders(1)
+    assert js("return $('.boardFolder').innerText.includes('42 messages')&&!$('#boardFolders').innerText.includes('Private message')")
+    js("$('.boardFolder').click()")
+    assert js("return $('#boardState').textContent==='Read-only'&&$$('#boardList [data-message]').length===42&&$('#postTeam').hidden")
+    join('A fresh assignment');sync()
+    assert js("return $('#boardState').textContent==='Read-only'&&!$('#goLive').hidden")
+    js("$('#goLive').click()");live(0)
+    post(1);sync();live(1)
+    end();sync();folders(2)
+    print('PASS empty, 42 posts, relaunch, private exclusion, deliberate reading, go live, end')
+    for i in range(11):
+        join('Saved task '+str(i));end()
+    sync();folders(13)
+    js("$('#boardFolders').scrollTop=2000")
+    assert js("return $('#boardFolders').scrollTop>0")
+    js("$('.boardFolder:last-child').click();$('#allBoards').click()")
+    delay(180)
+    assert js("return $('#boardFolders').scrollTop>0")
+    js("$('#folderSearch').value='task 10';$('#folderSearch').dispatchEvent(new Event('input'))")
+    assert js("return $$('.boardFolder').length===1")
+    js("$('.boardFolder').click();$('#allBoards').click()")
+    assert js("return $('#folderSearch').value==='task 10'&&$$('.boardFolder').length===1")
+    join('New team');sync();live(0)
+    end();sync();folders(14)
+    js("$('#hideBoard').click()")
+    join('No focus change');sync()
+    assert js("return $('#board').hidden")
+    js("openBoard()");live(0)
+    d('disconnect',id='primary');sync();folders(15)
+    print('PASS scrolling, search, back, automatic switch, closed panel and disconnect')
+    join('No focus change');sync();live(0)
+    assert js('return state.boards.length')==15
+    end();sync();folders(15)
+    d('archive');sync()
+    folders(15)
+    assert js("return $('#boardState').textContent==='Archived'")
+    d('archive',archived=False);sync()
+    js("$('#boardHistory .runFolder:last-of-type .runChild:last-child').click()")
+    assert js("return $('#boardState').textContent==='Private history'&&$('#boardList').innerText.includes('Private message')")
+    join('One more team');sync()
+    assert js("return $('#boardState').textContent==='Private history'&&!$('#goLive').hidden")
+    js("$('#goLive').click()");live(0)
+    post(2);sync();live(2)
+    d('register',id='other',name='Second',status='working',task='In parallel')
+    sync()
+    js("$('#hideBoard').click();openBoard()");live(0)
+    d('complete',id='other',text='Finished in parallel');sync();live(2)
+    end();sync();folders(17)
+    other=storage.dispatch('create',dict(project='Test',name='Empty session'))['session']
+    sync()
+    assert js("return state.session") == other and js("return $('#board').hidden")
+    js("openBoard()");folders(0)
+    print('PASS reconnect, archived, private history, simultaneous teams and switching sessions')
+finally:
+    shutdown()
+

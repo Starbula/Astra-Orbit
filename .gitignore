@@ -1,0 +1,53 @@
+# Local sessions, screens, drafts, attachments and settings
+AstraWorkData/
+AstraData/
+data/
+app/work/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.dmp
+*.bak
+*.tmp
+*.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Dependencies, builds, verification and demo output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+pack/
+release/
+support/
+tmp/
+captures/
+contents.txt
+Astra worker test */
+*.exe
+*.dll
+*.pdb
+*.zip
+*.mp4
+*.webm
+
+# Machine and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.user

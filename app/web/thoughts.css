@@ -1,0 +1,16 @@
+#thought{position:absolute;left:0;top:0;pointer-events:auto;width:max-content;max-width:min(308px,52%);padding:13px 17px 15px;
+ background:linear-gradient(147deg,color-mix(in srgb,var(--aura) 15%,#0e0a23),#0d0d26f5);border:1px solid color-mix(in srgb,var(--aura) 68%,#281938);
+ color:#faf9ff;border-radius:24px;box-shadow:0 6px 23px #03021996,0 0 19px color-mix(in srgb,var(--aura) 14%,transparent);line-height:1.38;font-size:1rem;z-index:1}
+#thought b{display:block;font-size:.86rem;letter-spacing:.28px;color:color-mix(in srgb,var(--aura) 78%,white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+#thought span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+#thought i{position:absolute;width:10px;height:10px;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--aura) 24%,#17102d);border:1px solid var(--aura);border-radius:50%;box-shadow:0 0 6px #110c23}
+#thought i:last-child{width:6px;height:6px;background:var(--aura)}
+#thought.enter{animation:bubbleIn .42s ease-out both}
+#thought.held{box-shadow:0 4px 24px #030219cc,0 0 0 2px var(--aura);user-select:text}
+#thought.held span{-webkit-line-clamp:unset}
+#thought i{pointer-events:none}
+#thought.leave{animation:bubbleIn .4s ease-in reverse both}
+@keyframes bubbleIn{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+#thought:not([hidden])~#report{visibility:hidden}
+#thought{cursor:pointer}
+#thought:focus-visible{outline:2px solid var(--aura);outline-offset:4px}

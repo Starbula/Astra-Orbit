@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="light" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="white"/><stop offset=".52" stop-color="#f7edff"/><stop offset="1" stop-color="#bf8cff"/>
+    </linearGradient>
+    <path id="hand" d="M9.3 16 6.4 7C5.4 4 9.6 2.8 10.7 5.7L13.3 12.5 12.8 4.5C12.6 1.5 17 1.5 17.3 4.5L18 12.6 19.9 5.7C20.7 2.7 24.9 3.6 24.3 6.9L22.9 14 25.7 9.5C27.3 6.9 30.7 8.8 29.3 11.7L25.9 19.8C24.4 23.2 22.5 25.4 22.5 29H11.4C10.1 25.6 7.6 24.1 2.6 17.4C.9 14.9 3.4 12.4 5.8 14.2L9.4 17.4Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#hand" stroke="#281348" stroke-width="3.6"/>
+    <use href="#hand" fill="url(#light)" stroke="#fcf8ff" stroke-width="1.2"/>
+    <path d="M16.6 14.1Q17.3 18.9 22 19.5 17.3 20.2 16.6 24.9 15.9 20.2 11.2 19.5 15.9 18.9 16.6 14.1Z" fill="#8341db" stroke="#fff" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+/* Keep the underlying status markup intact for the end of a break. */
+#active .agentRow .rowState .breakTag,#hero .state .breakTag{
+  display:inline-flex;align-items:center;gap:6px;min-width:0;
+  font-size:inherit;font-weight:600;white-space:nowrap;line-height:1.25;
+}
+#active .agentRow .rowState .breakTag{font-size:.84rem}
+#active .rowState .breakTag ~ *{display:none}
+#hero .state .breakTag{padding-right:9px;border-right:1px solid #b3a8e757}
+#hero .state .breakTag svg,#active .rowState .breakTag svg{
+  width:1.2em;height:1.2em;flex:none;color:inherit;
+}
