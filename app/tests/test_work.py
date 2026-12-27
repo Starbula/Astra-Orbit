@@ -11,7 +11,7 @@ class WorkCheck(unittest.TestCase):
  def setUp(self):
     tmp=tempfile.TemporaryDirectory()
     self.addCleanup(tmp.cleanup)
-    patcher=patch.object(storage,"ROOT",Path(tmp.name))
+    patcher=patch.object(storage,"ROOT",Path(tmp.name).resolve())
     patcher.start()
     self.addCleanup(patcher.stop)
     self.session=run("sessions")["session"]

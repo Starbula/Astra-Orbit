@@ -18,7 +18,7 @@ class PersonaTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        for context in (patch.object(storage, "ROOT", Path(tmp.name)),
+        for context in (patch.object(storage, "ROOT", Path(tmp.name).resolve()),
                         patch.dict(os.environ, ASTRA_DB="test.sqlite")):
             context.start()
             self.addCleanup(context.stop)

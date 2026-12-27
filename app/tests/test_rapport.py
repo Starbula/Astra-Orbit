@@ -19,7 +19,7 @@ class RapportTests(unittest.TestCase):
     def setUp(self):
         root=tempfile.TemporaryDirectory()
         self.addCleanup(root.cleanup)
-        self.dir=Path(root.name)
+        self.dir=Path(root.name).resolve()
         for env in [patch.object(storage,'ROOT',self.dir),patch.dict(os.environ,ASTRA_DB='data/astra.sqlite3')]:
             env.start()
             self.addCleanup(env.stop)

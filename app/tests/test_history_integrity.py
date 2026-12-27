@@ -14,7 +14,7 @@ class HistoryIntegrityTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        for ctx in (patch.object(storage, "ROOT", Path(tmp.name)),
+        for ctx in (patch.object(storage, "ROOT", Path(tmp.name).resolve()),
                     patch.dict(os.environ, ASTRA_DB="isolated.sqlite")):
             ctx.start()
             self.addCleanup(ctx.stop)
